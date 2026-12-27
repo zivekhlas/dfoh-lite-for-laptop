@@ -1,0 +1,8 @@
+.env
+venv/
+db*/
+mrt_raw/
+*.gz
+*.pkl
+*.log
+__pycache__/

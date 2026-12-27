@@ -1,0 +1,126 @@
+ablation.py 2026-12-24 12:38:48 | db: /home/jihad/BGP_Project/db
+  category aspath: 8 days (2022-07-04..2022-07-28)
+  category bidirectionality: 8 days (2022-07-04..2022-07-28)
+  category peeringdb: 8 days (2022-07-04..2022-07-28)
+  category topological: 8 days (2022-07-04..2022-07-28)
+categories: ['aspath', 'bidirectionality', 'peeringdb', 'topological'] | days used: 8 (2022-07-04..2022-07-28)
+rows after merging categories: 32000 (fake=16000, legit=16000); features=28
+
+== C. AVAILABILITY: mean missing rate per category and label (NaN + sentinel) ==
+                  fake(0)  legit(1)
+cat                                
+aspath              0.000     0.000
+bidirectionality    0.000     0.000
+peeringdb           0.049     0.273
+topological         0.000     0.000
+most-missing features:
+cat        feature                label
+peeringdb  facility_cities_dist   1       0.352
+           facility_fac_dist      1       0.352
+           facility_country_dist  1       0.352
+           ixp_dist               1       0.307
+           facility_fac_dist      0       0.065
+           facility_cities_dist   0       0.065
+missing rate per day (legit links only):
+cat         aspath  bidirectionality  peeringdb  topological
+day                                                         
+2022-07-04   0.000             0.000      0.270        0.000
+2022-07-07   0.000             0.000      0.292        0.000
+2022-07-11   0.000             0.000      0.271        0.000
+2022-07-14   0.000             0.000      0.276        0.000
+2022-07-18   0.000             0.000      0.267        0.000
+2022-07-21   0.000             0.000      0.272        0.000
+2022-07-25   0.000             0.000      0.283        0.000
+2022-07-28   0.000             0.000      0.249        0.000
+
+== D. STABILITY ==
+mean KS distance vs first day, per category (0 = same distribution):
+cat         aspath  bidirectionality  peeringdb  topological
+day                                                         
+2022-07-07   0.083             0.023      0.044        0.156
+2022-07-11   0.110             0.028      0.043        0.144
+2022-07-14   0.069             0.040      0.060        0.153
+2022-07-18   0.121             0.028      0.052        0.149
+2022-07-21   0.065             0.029      0.046        0.157
+2022-07-25   0.082             0.038      0.067        0.161
+2022-07-28   0.146             0.042      0.066        0.169
+topology growth (merged_topology):
+       day  nodes  edges  edges_added  edges_removed
+2022-07-04  79248 197657          NaN            NaN
+2022-07-07  79307 199546     1889.000          0.000
+2022-07-11  79363 201788     2242.000          0.000
+2022-07-14  79426 203119     1331.000          0.000
+2022-07-18  79483 204499     1380.000          0.000
+2022-07-21  79599 206612     2113.000          0.000
+2022-07-25  79768 209804     3192.000          0.000
+2022-07-28  79846 212091     2287.000          0.000
+
+folds: 6 (mode=rolling)
+fold 0: train 2022-07-04..2022-07-04 (1 d), test 2022-07-11..2022-07-11 (1 d); train=4000 test=3957 (removed 43 test rows whose AS pair is in train)
+fold 1: train 2022-07-04..2022-07-07 (2 d), test 2022-07-14..2022-07-14 (1 d); train=8000 test=3946 (removed 54 test rows whose AS pair is in train)
+fold 2: train 2022-07-04..2022-07-11 (3 d), test 2022-07-18..2022-07-18 (1 d); train=12000 test=3889 (removed 111 test rows whose AS pair is in train)
+fold 3: train 2022-07-04..2022-07-14 (4 d), test 2022-07-21..2022-07-21 (1 d); train=16000 test=3893 (removed 107 test rows whose AS pair is in train)
+fold 4: train 2022-07-04..2022-07-18 (5 d), test 2022-07-25..2022-07-25 (1 d); train=20000 test=3847 (removed 153 test rows whose AS pair is in train)
+fold 5: train 2022-07-04..2022-07-21 (6 d), test 2022-07-28..2022-07-28 (1 d); train=24000 test=3817 (removed 183 test rows whose AS pair is in train)
+
+== A. ABLATION (mean over folds and seeds; fake links = positive class) ==
+                                               n_cats   TPR   FPR   AUC  AUC_std  PR_AUC
+subset                                                                                  
+aspath+bidirectionality+peeringdb+topological       4 0.972 0.055 0.991    0.003   0.988
+aspath+peeringdb+topological                        3 0.973 0.056 0.991    0.003   0.988
+aspath+bidirectionality+peeringdb                   3 0.969 0.059 0.988    0.004   0.984
+bidirectionality+peeringdb+topological              3 0.959 0.090 0.979    0.005   0.973
+aspath+bidirectionality+topological                 3 0.953 0.110 0.975    0.014   0.969
+aspath+peeringdb                                    2 0.968 0.059 0.988    0.004   0.984
+peeringdb+topological                               2 0.959 0.090 0.979    0.005   0.972
+aspath+topological                                  2 0.950 0.116 0.972    0.015   0.966
+bidirectionality+peeringdb                          2 0.938 0.130 0.961    0.006   0.942
+aspath+bidirectionality                             2 0.941 0.147 0.954    0.020   0.942
+bidirectionality+topological                        2 0.897 0.148 0.944    0.018   0.937
+peeringdb                                           1 0.928 0.127 0.958    0.005   0.939
+aspath                                              1 0.935 0.150 0.942    0.025   0.919
+topological                                         1 0.876 0.161 0.933    0.020   0.928
+bidirectionality                                    1 0.539 0.120 0.762    0.018   0.743
+
+leave-one-out (AUC of full set minus AUC without the category; bigger = more useful):
+  without aspath           : dAUC = +0.011   dTPR = +0.013   dFPR = -0.035
+  without bidirectionality : dAUC = +0.000   dTPR = -0.000   dFPR = -0.000
+  without peeringdb        : dAUC = +0.016   dTPR = +0.020   dFPR = -0.055
+  without topological      : dAUC = +0.003   dTPR = +0.003   dFPR = -0.004
+single-category AUC: aspath=0.942, bidirectionality=0.762, peeringdb=0.958, topological=0.933
+
+== B. IMPORTANCE of the full model (permutation = AUC drop on the test set) ==
+per category:
+                  impurity  perm_auc_drop  perm_std
+name                                               
+aspath               0.504          0.122     0.003
+peeringdb            0.242          0.077     0.003
+topological          0.233          0.015     0.001
+bidirectionality     0.021          0.001     0.000
+per feature (top 12 by permutation):
+                                         impurity  perm_auc_drop
+cat         name                                                
+peeringdb   country_dist                    0.167          0.045
+aspath      cone&degree                     0.226          0.026
+            cone                            0.175          0.005
+            degree                          0.103          0.002
+topological preferential_attachement        0.030          0.002
+peeringdb   ixp_dist                        0.019          0.001
+topological average_neighbor_degree_as2     0.011          0.001
+peeringdb   facility_country_dist           0.019          0.001
+topological clustering_as2                  0.010          0.001
+peeringdb   facility_fac_dist               0.019          0.001
+topological jaccard                         0.037          0.001
+            average_neighbor_degree_as1     0.012          0.001
+importance-rank stability across consecutive folds (Spearman): mean=0.885
+AUC per fold (time order):
+       AUC
+fold      
+0    0.956
+1    0.958
+2    0.961
+3    0.959
+4    0.960
+5    0.932
+
+files written to /home/jihad/BGP_Project/results  (733s)
